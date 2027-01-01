@@ -1,3 +1,5 @@
-# py-wordle
+# py-word
 
-A fun game of "Wordle" or word guess to be played in your terminal. 
+A fun game of word guess to be played in your terminal. 
+
+To install, 
