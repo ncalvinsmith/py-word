@@ -1,7 +1,30 @@
 import random
 import os
-from pywordle.aux import yes_no, play_again
-from pywordle.models import Letter
+
+class Letter:    
+    def __init__(self, index=None, chara=None, check=None):
+        self.index = index
+        self.chara = chara
+        self.check = check
+    def __repr__(self):
+        return f"Letter(index={self.index}, chara={self.chara}, symbol={self.check})"
+
+def yes_no(s1,s2,s3):
+    answer = True
+    while answer == True:
+        resp = input(s1)
+        resp = resp.lower()
+        resp = resp[0]
+        if resp == "y":
+            answer = True
+            break
+        elif resp == "n":
+            print(s2, end="")
+            answer = False
+        else:
+            print(s3)
+            
+    return answer
 
 def pywordle_play():
 
@@ -12,14 +35,16 @@ def pywordle_play():
     print("0 = incorrect letter or duplicate\n")
    
     while True:
-        try:
-            wnum = int(input("How long is your word? (3-7 letters): "))
-        except ValueError:
-            print("Only numbers 3-7.")
-        if wnum > 7 or wnum < 3:
-            print("Only numbers 3-7.")    
-        else:
-            break
+    
+        while True:
+            try:
+                wnum = int(input("How long is your word? (3-7 letters): "))
+                if wnum > 7 or wnum < 3:
+                    print("Only integers 3-7.\n")
+                else: 
+                    break
+            except ValueError:   
+                print("Only integers 3-7.\n") 
 
         wordlist = []  
         d = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +64,6 @@ def pywordle_play():
         for i in wordlist:
             j = i.upper()
             wlist.append(j)
-
 
         # Play loop for each new word.
         new_length = False
@@ -66,7 +90,7 @@ def pywordle_play():
                         guesses += 1
                         g += 1
                     elif pw not in wlist:
-                        print("\nYour word is not in my list.\n")
+                        print("\nYour word is not in my list.")
                         guesses += 1
                         g += 1
                     else:
@@ -111,7 +135,7 @@ def pywordle_play():
                 for p in pword:             
                     win.append(p.check)
                 if 0 not in win and 1 not in win:
-                    print("\nYou are correct! You win!\n")
+                    print("\nYou are correct! You win!")
                     winner = True
                     break
                 elif g < guesses: 
@@ -123,14 +147,35 @@ def pywordle_play():
                 print("")
             else: 
                 print("You've run out of guesses.\n")
-                print(f"The word was {word}. Better luck next time.\n")                    
+                print(f"The word was {word}. Better luck next time.")                    
                     
-            # Ask if they want to play again
-            play_again()
-            print("")
-            s1 = "Do you want to choose a new word length? (y/n) "
-            s2 = ""
-            s3 = "(y/n)? "
-            answer = yes_no(s1,s2,s3)
-            if answer == True:
+            answer = True
+            while answer == True:
+                resp = input("\nDo you want to play again? (y/n) ")
+                resp = resp.lower()
+                resp = resp[0]
+                if resp == "y":
+                    answer = True
+                    break
+                elif resp == "n":
+                    print("\nGoodbye.\n")
+                    answer = False
+                else:
+                    print("(y/n)?")
+            if answer == False:
+                quit()
+            answer2 = True
+            while answer2 == True:
+                resp = input("\nDo you want to choose a new word length? (y/n) ")
+                resp = resp.lower()
+                resp = resp[0]
+                if resp == "y":
+                    answer2 = True
+                    print("")
+                    break
+                elif resp == "n":
+                    answer2 = False
+                else:
+                    print("(y/n)? ")
+            if answer2 == True:
                 new_length = True
