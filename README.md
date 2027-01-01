@@ -1,6 +1,6 @@
 # Pyword
 
-A fun game of word guess (aka "wordle") to be played in your terminal. 
+A fun game of word guess (aka "wordle") to play in your terminal. 
 
 ## Installation
 
