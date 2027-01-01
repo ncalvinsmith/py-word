@@ -10,18 +10,16 @@ def pywordle_play():
     print("2 = correct letter and placement")
     print("1 = correct letter, incorrect placement")
     print("0 = incorrect letter or duplicate\n")
-
-    while True:    
-        wnum = input("How long is your word? (3-7 letters): ")
-        while True:
-            try:
-                wnum = int(wnum)
-            except ValueError:
-                wnum = input("Only numbers 3-7: ")
-            if wnum > 7 or wnum < 3:
-                wnum = input("Only numbers 3-7: ")    
-            else:
-                break
+   
+    while True:
+        try:
+            wnum = int(input("How long is your word? (3-7 letters): "))
+        except ValueError:
+            print("Only numbers 3-7.")
+        if wnum > 7 or wnum < 3:
+            print("Only numbers 3-7.")    
+        else:
+            break
 
         wordlist = []  
         d = os.path.dirname(os.path.abspath(__file__))
