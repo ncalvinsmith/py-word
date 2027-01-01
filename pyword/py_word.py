@@ -26,9 +26,9 @@ def yes_no(s1,s2,s3):
             
     return answer
 
-def pywordle_play():
+def pyword_play():
 
-    print("\nLet's play pywordle!\n")
+    print("\nLet's play pyword!\n")
     print("A number will appear under each letter of the word you guess.")
     print("2 = correct letter and placement")
     print("1 = correct letter, incorrect placement")

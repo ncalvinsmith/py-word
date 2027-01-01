@@ -3,7 +3,7 @@ requires = ["hatchling >= 1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "py-wordle"
+name = "py-word"
 version = "1.0.0"
 dependencies = [
 	"annotated-doc>=0.0.7",
@@ -19,19 +19,19 @@ dependencies = [
 	"typing-inspection>=0.4.5",
 	"typing_extensions>=4.16.0"
 	]
-requies-python = ">=3.0"
+requies-python = ">=3.14"
 authors = [
-	{name = "Nicholas Smith", email = "pywordleplay@pm.me"}
+	{name = "Nicholas Smith", email = "pywordplay@pm.me"}
 	]
 maintainers = [
-	{name = "Nicholas Smith", email = "pywordleplay@pm.me"}
+	{name = "Nicholas Smith", email = "pywordplay@pm.me"}
 	]
 description = "A simple game of word guess you can play in your terminal."
 readme = "README.md"
 license = "MIT"
 keywords = ["word game", "wordle", "word guess", "game", "fun"]
 classifiers = [
-	"Development Status :: 4 - Beta",
+	"Development Status :: 5 - Production/Stable",
 	"Environment :: Other Environment",
 	"Intended Audience :: End Users/Desktop", 
 	"License :: Public Domain",
@@ -42,14 +42,14 @@ classifiers = [
 	]
 
 [project.urls]
-Repository = "https://github.com/ncalvinsmith/py-wordle"
+Repository = "https://github.com/ncalvinsmith/py-word"
 
 [project.scripts]
-pywo = "pywordle.cli:main"
-pywordle = "pywordle.cli:main"
+pywo = "pyword.cli:main"
+pyword = "pyword.cli:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 
 [tool.hatch.build.targets.wheel]
-packages = ["pywordle"]
+packages = ["pyword"]
